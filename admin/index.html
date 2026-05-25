@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin Dashboard — Al-Ahqaf</title>
+<title>Admin Dashboard — Depot Demo</title>
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -21,7 +21,7 @@
     <div class="text-center mb-6">
       <img src="/assets/logo.svg" class="w-16 h-16 mx-auto mb-2">
       <h1 class="text-2xl font-bold">Admin Login</h1>
-      <p class="text-sm text-slate-500">Al-Ahqaf Dashboard</p>
+      <p class="text-sm text-slate-500">Depot Demo Dashboard</p>
     </div>
     <form id="loginForm" class="space-y-3">
       <input name="email" type="email" placeholder="Email admin" required class="w-full border rounded-lg px-3 py-2.5">
@@ -39,7 +39,7 @@
       <div class="flex items-center gap-3">
         <img src="/assets/logo.svg" class="w-9 h-9">
         <div>
-          <div class="font-bold text-blue-700">Al-Ahqaf Admin</div>
+          <div class="font-bold text-blue-700">Depot Demo Admin</div>
           <div class="text-xs text-slate-500">Dashboard</div>
         </div>
       </div>
@@ -109,8 +109,8 @@
 </div>
 
 <script>
-let token = localStorage.getItem('alahqaf_token');
-let user = JSON.parse(localStorage.getItem('alahqaf_user') || 'null');
+let token = localStorage.getItem('depotdemo_token');
+let user = JSON.parse(localStorage.getItem('depotdemo_user') || 'null');
 let allOrders = [];
 let currentFilter = '';
 let adminMap;
@@ -137,8 +137,8 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
     if (!res.ok) throw new Error(j.error);
     if (j.user.role !== 'admin') throw new Error('Akun ini bukan admin');
     token = j.token; user = j.user;
-    localStorage.setItem('alahqaf_token', token);
-    localStorage.setItem('alahqaf_user', JSON.stringify(user));
+    localStorage.setItem('depotdemo_token', token);
+    localStorage.setItem('depotdemo_user', JSON.stringify(user));
     document.getElementById('loginScreen').classList.add('hidden');
     document.getElementById('dashboard').classList.remove('hidden');
     loadDash();
@@ -150,8 +150,8 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
 });
 
 function adminLogout() {
-  localStorage.removeItem('alahqaf_token');
-  localStorage.removeItem('alahqaf_user');
+  localStorage.removeItem('depotdemo_token');
+  localStorage.removeItem('depotdemo_user');
   location.reload();
 }
 
@@ -198,7 +198,7 @@ function renderOrders() {
   el.innerHTML = orders.map(o => {
     const st = STATUS[o.status] || { txt: o.status, cls: 'bg-slate-100', next: null };
     const date = new Date(o.created_at * 1000).toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' });
-    const waMsg = encodeURIComponent(`Halo ${o.user_nama}, pesanan Anda di Al-Ahqaf (${o.id.slice(0,8)}) dalam status ${st.txt}.`);
+    const waMsg = encodeURIComponent(`Halo ${o.user_nama}, pesanan Anda di Depot Demo (${o.id.slice(0,8)}) dalam status ${st.txt}.`);
     return `
       <div class="border rounded-lg p-3 hover:bg-slate-50">
         <div class="flex items-start justify-between gap-3 flex-wrap">

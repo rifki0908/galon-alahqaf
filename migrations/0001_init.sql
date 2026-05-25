@@ -1,4 +1,4 @@
--- Schema for Galon Al-Ahqaf
+-- Schema for Galon Depot Demo
 -- D1 SQLite
 
 CREATE TABLE IF NOT EXISTS users (

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pesanan Saya — Al-Ahqaf</title>
+<title>Pesanan Saya — Depot Demo</title>
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <script src="https://cdn.tailwindcss.com"></script>
 <style>body{font-family:'Inter',system-ui,sans-serif}</style>
@@ -14,7 +14,7 @@
   <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
     <a href="/" class="flex items-center gap-2">
       <img src="/assets/logo.svg" class="w-9 h-9">
-      <div class="font-bold text-blue-700">Al-Ahqaf</div>
+      <div class="font-bold text-blue-700">Depot Demo</div>
     </a>
     <div class="flex items-center gap-2">
       <a href="/" class="text-sm text-blue-700">← Beranda</a>
@@ -31,12 +31,12 @@
 </div>
 
 <script>
-const token = localStorage.getItem('alahqaf_token');
+const token = localStorage.getItem('depotdemo_token');
 if (!token) location.href = '/';
 
 function logoutAndHome() {
-  localStorage.removeItem('alahqaf_token');
-  localStorage.removeItem('alahqaf_user');
+  localStorage.removeItem('depotdemo_token');
+  localStorage.removeItem('depotdemo_user');
   location.href = '/';
 }
 

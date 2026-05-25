@@ -1,4 +1,4 @@
-// ============ Galon Al-Ahqaf - frontend logic ============
+// ============ Galon Depot Demo - frontend logic ============
 
 const DEPOT = { lat: -6.2000000, lng: 106.8166667, name: 'Depot Demo' };
 const RADIUS_KM = 20;
@@ -6,8 +6,8 @@ const FREE_KM = 2;
 const ONGKIR_FLAT = 1000;
 
 // State
-let token = localStorage.getItem('alahqaf_token') || null;
-let user = JSON.parse(localStorage.getItem('alahqaf_user') || 'null');
+let token = localStorage.getItem('depotdemo_token') || null;
+let user = JSON.parse(localStorage.getItem('depotdemo_user') || 'null');
 let products = [];
 let cart = { product_id: null, jumlah: 1 };
 let pickedLoc = null;
@@ -89,8 +89,8 @@ function initAuth() {
       if (!res.ok) throw new Error(json.error || 'Gagal');
       token = json.token;
       user = json.user;
-      localStorage.setItem('alahqaf_token', token);
-      localStorage.setItem('alahqaf_user', JSON.stringify(user));
+      localStorage.setItem('depotdemo_token', token);
+      localStorage.setItem('depotdemo_user', JSON.stringify(user));
       hideAuth();
       initNav();
       if (user.role === 'admin') location.href = '/admin/';
@@ -103,8 +103,8 @@ function initAuth() {
 }
 
 function logout() {
-  localStorage.removeItem('alahqaf_token');
-  localStorage.removeItem('alahqaf_user');
+  localStorage.removeItem('depotdemo_token');
+  localStorage.removeItem('depotdemo_user');
   token = null;
   user = null;
   location.reload();
@@ -338,7 +338,7 @@ async function submitOrder() {
 
     if (metode === 'qris') {
       const waMsg = encodeURIComponent(
-        `Halo Admin Al-Ahqaf 👋\n\n` +
+        `Halo Admin Depot Demo 👋\n\n` +
         `Saya baru saja pesan via web:\n` +
         `Order ID: ${json.order_id.slice(0, 8)}\n` +
         `Total: Rp ${json.total.toLocaleString('id-ID')}\n\n` +
