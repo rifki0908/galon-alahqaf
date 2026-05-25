@@ -56,7 +56,6 @@ CREATE INDEX IF NOT EXISTS idx_orders_created ON orders(created_at DESC);
 INSERT OR IGNORE INTO products (id, nama, deskripsi, harga, stok, image_url) VALUES
   (1, 'Air Isi Ulang Galon 19L', 'Air minum isi ulang berkualitas, higienis, melalui proses RO + UV', 7000, 999, '/assets/galon.svg');
 
--- Seed admin user (password: alahqaf2026 - bcrypt hash placeholder)
--- Password akan di-set via setup script
-INSERT OR IGNORE INTO users (id, email, password_hash, nama, no_wa, role) VALUES
-  ('admin-001', 'admin@alahqaf.id', 'PLACEHOLDER', 'Admin Al-Ahqaf', '6281414900995', 'admin');
+-- Seed admin user (password: changeme - replace with bcrypt hash before deploy)
+INSERT OR IGNORE INTO users (id, email, password_hash, name, phone, role) VALUES
+  ('admin-001', 'admin@example.com', 'PLACEHOLDER', 'Demo Admin', '6281234567890', 'admin');

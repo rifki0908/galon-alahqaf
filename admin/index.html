@@ -264,12 +264,12 @@ function setTab(t) {
 }
 
 function initAdminMap() {
-  adminMap = L.map('adminMap').setView([-7.0352095, 112.5283533], 13);
+  adminMap = L.map('adminMap').setView([-6.2000000, 106.8166667], 13);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OSM' }).addTo(adminMap);
-  L.marker([-7.0352095, 112.5283533], {
-    icon: L.divIcon({ html: '<div style="background:#0066CC;color:white;padding:6px 10px;border-radius:8px;font-size:11px;font-weight:bold;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.2)">🏪 Depot Al-Ahqaf</div>', className: '', iconSize: [80, 28] })
+  L.marker([-6.2000000, 106.8166667], {
+    icon: L.divIcon({ html: '<div style="background:#0066CC;color:white;padding:6px 10px;border-radius:8px;font-size:11px;font-weight:bold;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.2)">🏪 Depot Demo</div>', className: '', iconSize: [80, 28] })
   }).addTo(adminMap);
-  L.circle([-7.0352095, 112.5283533], { radius: 20000, color: '#0066CC', fillOpacity: 0.05, weight: 1 }).addTo(adminMap);
+  L.circle([-6.2000000, 106.8166667], { radius: 20000, color: '#0066CC', fillOpacity: 0.05, weight: 1 }).addTo(adminMap);
   renderMapMarkers();
 }
 

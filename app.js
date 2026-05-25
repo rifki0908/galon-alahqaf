@@ -1,6 +1,6 @@
 // ============ Galon Al-Ahqaf - frontend logic ============
 
-const DEPOT = { lat: -7.0352095, lng: 112.5283533, name: 'Depot Al-Ahqaf' };
+const DEPOT = { lat: -6.2000000, lng: 106.8166667, name: 'Depot Demo' };
 const RADIUS_KM = 20;
 const FREE_KM = 2;
 const ONGKIR_FLAT = 1000;
@@ -228,7 +228,7 @@ function useGeoloc() {
 }
 
 async function searchAddr() {
-  const q = prompt('Cari alamat (mis: Jl. Raya Lamongan):');
+  const q = prompt('Cari alamat (mis: Jl. Sudirman Jakarta):');
   if (!q) return;
   try {
     const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(q)}&limit=1`);
@@ -345,7 +345,7 @@ async function submitOrder() {
         `Mohon kirim QRIS DANA-nya, lalu saya kirim bukti transfer di sini. Terima kasih 🙏`
       );
       const ok = confirm(`✅ Pesanan berhasil!\n\nID: ${json.order_id.slice(0,8)}\nTotal: Rp ${json.total.toLocaleString('id-ID')}\n\nLanjut ke WhatsApp untuk minta QRIS DANA admin?`);
-      if (ok) window.open(`https://wa.me/6281414900995?text=${waMsg}`, '_blank');
+      if (ok) window.open(`https://wa.me/6281234567890?text=${waMsg}`, '_blank');
     } else {
       alert(`✅ Pesanan berhasil!\n\nID: ${json.order_id.slice(0,8)}\nTotal: Rp ${json.total.toLocaleString('id-ID')}\n\nAdmin akan hubungi via WhatsApp untuk konfirmasi.`);
     }

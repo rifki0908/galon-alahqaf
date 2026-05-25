@@ -95,8 +95,8 @@ wrangler secret put JWT_SECRET
 Edit `wrangler.toml` `[vars]` section:
 
 ```toml
-DEPOT_LAT = "-7.0352095"          # depot latitude
-DEPOT_LNG = "112.5283533"         # depot longitude
+DEPOT_LAT = "-6.2000000"          # depot latitude
+DEPOT_LNG = "106.8166667"         # depot longitude
 DEPOT_NAME = "Depot Isi Ulang ..."
 DEPOT_WA = "62812..."             # WhatsApp number (no + or 0 prefix)
 DELIVERY_RADIUS_KM = "20"

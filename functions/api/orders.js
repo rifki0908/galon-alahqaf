@@ -1,7 +1,7 @@
 import { json, getAuth, uuid, haversineKm, calcOngkir } from '../_lib.js';
 
-const DEPOT_LAT = -7.0352095;
-const DEPOT_LNG = 112.5283533;
+const DEPOT_LAT = -6.2000000;
+const DEPOT_LNG = 106.8166667;
 
 export async function onRequestGet({ request, env }) {
   const auth = await getAuth(request, env);
