@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pesanan Saya — Al-Ahqaf</title>
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>body{font-family:'Inter',system-ui,sans-serif}</style>
+</head>
+<body class="bg-slate-50">
+
+<nav class="bg-white shadow-sm">
+  <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+    <a href="/" class="flex items-center gap-2">
+      <img src="/assets/logo.svg" class="w-9 h-9">
+      <div class="font-bold text-blue-700">Al-Ahqaf</div>
+    </a>
+    <div class="flex items-center gap-2">
+      <a href="/" class="text-sm text-blue-700">← Beranda</a>
+      <button onclick="logoutAndHome()" class="text-sm border px-3 py-1.5 rounded-lg hover:bg-slate-50">Keluar</button>
+    </div>
+  </div>
+</nav>
+
+<div class="max-w-4xl mx-auto p-4">
+  <h1 class="text-2xl font-bold mb-4">Pesanan Saya</h1>
+  <div id="orderList" class="space-y-3">
+    <p class="text-slate-500">Loading...</p>
+  </div>
+</div>
+
+<script>
+const token = localStorage.getItem('alahqaf_token');
+if (!token) location.href = '/';
+
+function logoutAndHome() {
+  localStorage.removeItem('alahqaf_token');
+  localStorage.removeItem('alahqaf_user');
+  location.href = '/';
+}
+
+const STATUS_BADGES = {
+  pending: { txt: '⏳ Menunggu Konfirmasi', cls: 'bg-yellow-100 text-yellow-800' },
+  dikonfirmasi: { txt: '✅ Dikonfirmasi', cls: 'bg-blue-100 text-blue-800' },
+  diantar: { txt: '🚚 Sedang Diantar', cls: 'bg-purple-100 text-purple-800' },
+  selesai: { txt: '✓ Selesai', cls: 'bg-emerald-100 text-emerald-800' },
+  dibatalkan: { txt: '✗ Dibatalkan', cls: 'bg-red-100 text-red-800' }
+};
+
+async function load() {
+  const res = await fetch('/api/orders', { headers: { 'Authorization': 'Bearer ' + token } });
+  const json = await res.json();
+  const list = document.getElementById('orderList');
+  if (!res.ok) {
+    list.innerHTML = `<p class="text-red-600">${json.error || 'Error'}</p>`;
+    return;
+  }
+  if (!json.orders || json.orders.length === 0) {
+    list.innerHTML = '<div class="bg-white rounded-xl p-8 text-center text-slate-500">Belum ada pesanan.<br><a href="/" class="text-blue-600 hover:underline">Mulai pesan →</a></div>';
+    return;
+  }
+  list.innerHTML = json.orders.map(o => {
+    const badge = STATUS_BADGES[o.status] || { txt: o.status, cls: 'bg-slate-100 text-slate-700' };
+    const date = new Date(o.created_at * 1000).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+    return `
+      <div class="bg-white rounded-xl p-4 shadow-sm">
+        <div class="flex items-start justify-between mb-2">
+          <div>
+            <div class="font-bold">${o.product_nama || 'Produk'} × ${o.jumlah}</div>
+            <div class="text-xs text-slate-500 font-mono">${o.id.slice(0, 8)}...</div>
+          </div>
+          <span class="text-xs px-2 py-1 rounded-full ${badge.cls}">${badge.txt}</span>
+        </div>
+        <div class="text-sm text-slate-600 space-y-1 mt-3">
+          <div>📍 ${o.alamat}</div>
+          <div>📅 ${o.jadwal_antar} · 📐 ${o.jarak_km.toFixed(1)} km</div>
+          <div>💳 ${o.metode_bayar.toUpperCase()}${o.bukti_bayar_url ? ' (bukti terupload)' : ''}</div>
+          ${o.catatan ? `<div class="text-xs text-slate-500 italic">"${o.catatan}"</div>` : ''}
+        </div>
+        <div class="flex justify-between items-center mt-3 pt-3 border-t">
+          <span class="text-xs text-slate-500">${date}</span>
+          <span class="font-bold text-blue-700">Rp ${o.total.toLocaleString('id-ID')}</span>
+        </div>
+        ${o.status === 'pending' || o.status === 'dikonfirmasi' ? `
+          <a href="https://wa.me/6281414900995?text=${encodeURIComponent(`Halo, saya mau tanya tentang pesanan ${o.id.slice(0,8)}`)}"
+             target="_blank"
+             class="block text-center mt-3 bg-emerald-100 text-emerald-700 text-sm py-2 rounded-lg hover:bg-emerald-200">
+            💬 Hubungi Admin via WhatsApp
+          </a>
+        ` : ''}
+      </div>
+    `;
+  }).join('');
+}
+load();
+</script>
+</body>
+</html>

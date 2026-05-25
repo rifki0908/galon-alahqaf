@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Al-Ahqaf Isi Ulang — Pesan Galon Online</title>
+<meta name="description" content="Pemesanan air galon isi ulang Depot Al-Ahqaf. Gratis ongkir 2 km, jangkauan 20 km. Order online, antar ke rumah.">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  body { font-family: 'Inter', system-ui, sans-serif; }
+  .gradient-bg { background: linear-gradient(135deg, #0066CC 0%, #00BCD4 100%); }
+  .map-container { height: 320px; border-radius: 12px; overflow: hidden; }
+  .leaflet-container { z-index: 0; }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  .float { animation: float 3s ease-in-out infinite; }
+  .modal-backdrop { backdrop-filter: blur(4px); }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+<!-- Top nav -->
+<nav class="bg-white shadow-sm sticky top-0 z-50">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+    <a href="/" class="flex items-center gap-2">
+      <img src="/assets/logo.svg" class="w-9 h-9" alt="logo">
+      <div>
+        <div class="font-bold text-blue-700 leading-tight">Al-Ahqaf</div>
+        <div class="text-[10px] text-slate-500 leading-tight">Isi Ulang Air Minum</div>
+      </div>
+    </a>
+    <div class="flex items-center gap-2" id="navAuth">
+      <button onclick="showAuth('login')" class="px-3 py-1.5 text-sm text-blue-700 hover:bg-blue-50 rounded-lg">Masuk</button>
+      <button onclick="showAuth('register')" class="px-3 py-1.5 text-sm bg-blue-600 hover:bg-blue-700 text-white rounded-lg">Daftar</button>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="gradient-bg text-white">
+  <div class="max-w-6xl mx-auto px-4 py-12 md:py-20 grid md:grid-cols-2 gap-8 items-center">
+    <div>
+      <div class="inline-block bg-white/20 backdrop-blur px-3 py-1 rounded-full text-xs mb-4">💧 Higienis · RO + UV</div>
+      <h1 class="text-4xl md:text-5xl font-black leading-tight mb-4">Pesan Galon, Antar ke Rumah</h1>
+      <p class="text-blue-100 mb-6 text-lg">Air isi ulang berkualitas dari Depot Al-Ahqaf. Pesan online, kami antar ke pintu Anda.</p>
+      <div class="flex flex-wrap gap-3">
+        <a href="#order" class="bg-white text-blue-700 px-6 py-3 rounded-xl font-semibold hover:shadow-lg transition">Pesan Sekarang</a>
+        <a href="#info" class="bg-white/20 backdrop-blur border border-white/30 px-6 py-3 rounded-xl font-semibold hover:bg-white/30 transition">Cek Wilayah</a>
+      </div>
+      <div class="grid grid-cols-3 gap-4 mt-8">
+        <div><div class="text-2xl font-bold">Rp 7K</div><div class="text-xs text-blue-100">/galon 19L</div></div>
+        <div><div class="text-2xl font-bold">≤ 2 km</div><div class="text-xs text-blue-100">gratis ongkir</div></div>
+        <div><div class="text-2xl font-bold">20 km</div><div class="text-xs text-blue-100">jangkauan</div></div>
+      </div>
+    </div>
+    <div class="flex justify-center">
+      <div class="float">
+        <img src="/assets/logo.svg" class="w-64 h-64 drop-shadow-2xl" alt="Al-Ahqaf">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Info section -->
+<section id="info" class="max-w-6xl mx-auto px-4 py-12">
+  <h2 class="text-2xl font-bold mb-6">Kenapa Al-Ahqaf?</h2>
+  <div class="grid md:grid-cols-3 gap-4">
+    <div class="bg-white rounded-2xl p-6 shadow-sm">
+      <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-2xl mb-3">💧</div>
+      <h3 class="font-bold mb-2">Air Berkualitas</h3>
+      <p class="text-sm text-slate-600">Proses Reverse Osmosis + UV sterilization, aman untuk diminum langsung.</p>
+    </div>
+    <div class="bg-white rounded-2xl p-6 shadow-sm">
+      <div class="w-12 h-12 bg-cyan-100 rounded-xl flex items-center justify-center text-2xl mb-3">🚚</div>
+      <h3 class="font-bold mb-2">Antar Cepat</h3>
+      <p class="text-sm text-slate-600">Jangkauan 20 km, pesan pagi sampai siang. Gratis ongkir untuk jarak dekat.</p>
+    </div>
+    <div class="bg-white rounded-2xl p-6 shadow-sm">
+      <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center text-2xl mb-3">💳</div>
+      <h3 class="font-bold mb-2">Bayar Fleksibel</h3>
+      <p class="text-sm text-slate-600">COD atau transfer via QRIS DANA. Pilih sesuai kenyamanan Anda.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Order form -->
+<section id="order" class="max-w-6xl mx-auto px-4 py-12">
+  <h2 class="text-2xl font-bold mb-6">Pesan Sekarang</h2>
+  <div id="orderContainer" class="grid md:grid-cols-2 gap-6">
+    <!-- left: products + qty -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm">
+      <h3 class="font-bold mb-4">1. Pilih Produk & Jumlah</h3>
+      <div id="productList" class="space-y-3"></div>
+
+      <h3 class="font-bold mt-6 mb-3">2. Jadwal Antar</h3>
+      <div class="grid grid-cols-2 gap-2">
+        <input type="date" id="tanggalAntar" class="border rounded-lg px-3 py-2 text-sm" min="">
+        <select id="jamAntar" class="border rounded-lg px-3 py-2 text-sm">
+          <option value="08:00-10:00">08:00 - 10:00</option>
+          <option value="10:00-12:00">10:00 - 12:00</option>
+          <option value="13:00-15:00">13:00 - 15:00</option>
+          <option value="15:00-17:00">15:00 - 17:00</option>
+        </select>
+      </div>
+
+      <h3 class="font-bold mt-6 mb-3">3. Metode Bayar</h3>
+      <div class="space-y-2">
+        <label class="flex items-center gap-3 border rounded-lg p-3 cursor-pointer hover:bg-slate-50">
+          <input type="radio" name="bayar" value="cod" checked>
+          <div>
+            <div class="font-semibold text-sm">💵 Cash on Delivery (COD)</div>
+            <div class="text-xs text-slate-500">Bayar tunai saat galon diantar</div>
+          </div>
+        </label>
+        <label class="flex items-center gap-3 border rounded-lg p-3 cursor-pointer hover:bg-slate-50">
+          <input type="radio" name="bayar" value="qris">
+          <div>
+            <div class="font-semibold text-sm">📱 QRIS / DANA</div>
+            <div class="text-xs text-slate-500">Transfer dulu, upload bukti pembayaran</div>
+          </div>
+        </label>
+      </div>
+
+      <div id="qrisBox" class="hidden mt-3 border-2 border-dashed border-blue-300 rounded-lg p-4 bg-blue-50">
+        <p class="text-sm font-semibold mb-2">📱 Pembayaran via QRIS DANA</p>
+        <img src="/assets/qris.jpg" class="w-48 mx-auto rounded-lg bg-white p-2" onerror="this.outerHTML='<div class=&quot;bg-white p-6 text-center text-xs text-slate-500 rounded-lg&quot;>📷 QRIS akan dikirim admin via WA<br>setelah Anda submit pesanan</div>'">
+        <div class="text-xs text-slate-600 mt-2 space-y-1">
+          <p>1. Submit pesanan dulu</p>
+          <p>2. Scan QRIS dengan DANA / app lain</p>
+          <p>3. Kirim bukti transfer via WhatsApp ke admin</p>
+        </div>
+      </div>
+
+      <h3 class="font-bold mt-6 mb-3">Catatan (opsional)</h3>
+      <textarea id="catatan" rows="2" placeholder="Patokan rumah, dll..." class="w-full border rounded-lg px-3 py-2 text-sm"></textarea>
+    </div>
+
+    <!-- right: alamat + map -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm">
+      <h3 class="font-bold mb-3">4. Alamat Pengiriman</h3>
+      <textarea id="alamat" rows="3" placeholder="Tulis alamat lengkap..." class="w-full border rounded-lg px-3 py-2 text-sm mb-3"></textarea>
+      <div class="flex gap-2 mb-3">
+        <button type="button" onclick="useGeoloc()" class="flex-1 text-xs px-3 py-2 bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200">📍 Pakai Lokasi Saat Ini</button>
+        <button type="button" onclick="searchAddr()" class="flex-1 text-xs px-3 py-2 bg-slate-100 rounded-lg hover:bg-slate-200">🔍 Cari di Map</button>
+      </div>
+      <div class="map-container" id="map"></div>
+      <p class="text-xs text-slate-500 mt-2">Klik di map untuk pin lokasi, atau drag marker.</p>
+
+      <div id="ongkirInfo" class="hidden mt-4 bg-blue-50 rounded-lg p-3 text-sm">
+        <div class="flex justify-between mb-1"><span>Jarak dari depot:</span><span id="jarakTxt" class="font-semibold"></span></div>
+        <div class="flex justify-between"><span>Ongkir:</span><span id="ongkirTxt" class="font-semibold"></span></div>
+      </div>
+
+      <div class="border-t mt-4 pt-4 space-y-1 text-sm">
+        <div class="flex justify-between"><span>Subtotal</span><span id="subtotalTxt">Rp 0</span></div>
+        <div class="flex justify-between"><span>Ongkir</span><span id="ongkirSummary">Rp 0</span></div>
+        <div class="flex justify-between font-bold text-lg pt-2 border-t mt-2">
+          <span>Total</span><span id="totalTxt" class="text-blue-700">Rp 0</span>
+        </div>
+      </div>
+
+      <button onclick="submitOrder()" id="submitBtn" class="w-full mt-4 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl transition disabled:opacity-50 disabled:cursor-not-allowed">
+        Pesan Sekarang
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-slate-900 text-slate-400 py-8 mt-12">
+  <div class="max-w-6xl mx-auto px-4 text-center text-sm">
+    <p class="mb-2">© 2026 Depot Al-Ahqaf Isi Ulang Air Minum</p>
+    <p class="text-xs">📍 Lokasi Depot: Lat -7.0352, Lng 112.5284</p>
+    <p class="text-xs mt-1">📞 WhatsApp: <a href="https://wa.me/6281414900995" class="text-blue-400 hover:underline">+62 814-1490-0995</a></p>
+    <p class="mt-3"><a href="/orders.html" class="text-blue-400 hover:underline text-xs">Lihat Pesanan Saya</a> · <a href="/admin/" class="text-slate-500 hover:underline text-xs">Admin</a></p>
+  </div>
+</footer>
+
+<!-- Auth Modal -->
+<div id="authModal" class="hidden fixed inset-0 z-[100] modal-backdrop bg-black/40 items-center justify-center p-4">
+  <div class="bg-white rounded-2xl p-6 max-w-md w-full max-h-[90vh] overflow-auto">
+    <div class="flex justify-between items-center mb-4">
+      <h3 id="authTitle" class="text-xl font-bold">Masuk</h3>
+      <button onclick="hideAuth()" class="text-slate-400 hover:text-slate-700 text-2xl">×</button>
+    </div>
+    <form id="authForm" class="space-y-3">
+      <div id="registerFields" class="space-y-3 hidden">
+        <input name="nama" placeholder="Nama Lengkap" class="w-full border rounded-lg px-3 py-2.5">
+        <input name="no_wa" placeholder="No WhatsApp (628...)" class="w-full border rounded-lg px-3 py-2.5">
+      </div>
+      <input name="email" type="email" placeholder="Email" required class="w-full border rounded-lg px-3 py-2.5">
+      <input name="password" type="password" placeholder="Password (min 6)" required class="w-full border rounded-lg px-3 py-2.5">
+      <button type="submit" class="w-full bg-blue-600 text-white font-semibold py-2.5 rounded-lg hover:bg-blue-700">
+        <span id="authBtnTxt">Masuk</span>
+      </button>
+    </form>
+    <p id="authError" class="hidden mt-3 text-red-600 text-sm text-center"></p>
+    <p class="text-center text-sm text-slate-500 mt-4">
+      <span id="authToggleHint">Belum punya akun? </span>
+      <button onclick="toggleAuthMode()" id="authToggleBtn" class="text-blue-600 hover:underline">Daftar</button>
+    </p>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

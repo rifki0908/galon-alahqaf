@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="waterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00BCD4"/>
+      <stop offset="100%" stop-color="#0066CC"/>
+    </linearGradient>
+    <linearGradient id="shineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer water droplet -->
+  <path d="M100 20 C100 20, 40 90, 40 130 C40 165, 67 190, 100 190 C133 190, 160 165, 160 130 C160 90, 100 20, 100 20 Z" fill="url(#waterGrad)"/>
+  <!-- Inner geometric pattern (8-point star) -->
+  <g transform="translate(100, 125)" opacity="0.25">
+    <polygon points="0,-35 8,-8 35,0 8,8 0,35 -8,8 -35,0 -8,-8" fill="#ffffff"/>
+    <polygon points="0,-25 25,-25 25,25 -25,25 -25,-25 0,-25" fill="none" stroke="#ffffff" stroke-width="1.5" transform="rotate(45)"/>
+  </g>
+  <!-- Inner droplet white -->
+  <circle cx="100" cy="125" r="18" fill="#ffffff" opacity="0.95"/>
+  <text x="100" y="132" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="22" fill="#0066CC">AA</text>
+  <!-- Highlight shine -->
+  <ellipse cx="80" cy="80" rx="15" ry="35" fill="url(#shineGrad)" transform="rotate(-20 80 80)"/>
+</svg>

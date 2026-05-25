@@ -1,0 +1,22 @@
+# Cloudflare Workers
+.wrangler/
+.dev.vars
+node_modules/
+
+# Secrets — NEVER commit
+*.secret
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*

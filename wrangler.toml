@@ -1,0 +1,17 @@
+name = "galon-alahqaf"
+compatibility_date = "2024-09-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "galon-alahqaf"
+database_id = "cab89ca3-49d1-4009-9a12-ee6f9ba8191d"
+
+[vars]
+DEPOT_LAT = "-7.0352095"
+DEPOT_LNG = "112.5283533"
+DEPOT_NAME = "Depot Isi Ulang Al-Ahqaf"
+DEPOT_WA = "6281414900995"
+DELIVERY_RADIUS_KM = "20"
+ONGKIR_FREE_KM = "2"
+ONGKIR_FLAT = "1000"
+JWT_SECRET = "REPLACE_WITH_wrangler_secret_put_JWT_SECRET"
